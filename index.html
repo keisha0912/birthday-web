@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rose</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgb(36, 36, 15);
+    background: url("background.jpg") no-repeat center fixed;
+    background-size: cover;
+    margin: 0;
+    text-align: center;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    min-height: 100vh;
+    padding: 50px 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ===== BUTTON ===== */
+button {
+    padding: 12px 24px;
+    font-size: 16px;
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+/* ===== INTRO IMAGE ===== */
+.main-photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+    max-width: 900px;
+    margin: 80px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 16px;
+    cursor: pointer;
+    object-fit: cover;
+}
+
+.photo.tall img { height: 380px; }
+.photo.short img { height: 240px; }
+
+/* ===== VIDEO SCROLL ===== */
+.video-scroll {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.video-scroll video {
+    width: 80vw;
+    max-width: 420px;
+    border-radius: 10px;
+}
+
+/* ===== MESSAGE ===== */
+.hidden {
+    display: none;
+}
+
+.letter {
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.9);
+    color: black;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox img {
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .main-photo {
+        width: 160px;
+        height: 160px;
+    }
+    footer{
+        background-color: rgb(158, 177, 13);
+        padding: 2px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section>
+    <h1>HAPPY BIRTHDAY ROSE!</h1>
+    <img src="nailoong.jpg" class="main-photo">
+    <button onclick="goToPictures()">Next</button>
+</section>
+
+<!-- PICTURES -->
+<section id="pictures">
+    <h2>Pictures</h2>
+
+    <div class="gallery">
+        <div class="photo tall"><img src="pic1.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo short"><img src="pic2.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo short"><img src="pic3.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo tall"><img src="pic4.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo tall"><img src="pic5.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo short"><img src="pic6.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo tall"><img src="pic7.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo tall"><img src="pic8.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo tall"><img src="pic9.jpg" onclick="openLightbox(this)"></div>
+        <div class="photo tall"><img src="pic10.jpg" onclick="openLightbox(this)"></div>
+    </div>
+</section>
+
+<!-- VIDEOS -->
+<section>
+    <h2> Random Videos</h2>
+
+    <div class="video-scroll">
+        <video controls><source src="rosevid.mp4"></video>
+        <video controls><source src="singerrose.mp4"></video>
+        <video controls><source src="img-6140.mp4"></video>
+        <video controls><source src="random.mp4"></video>
+
+    </div>
+</section>
+
+<!-- MESSAGE -->
+<section>
+    <h2>Message</h2>
+
+    <p>
+        P.S. Alam ka ata di ka fan ng mga ganito, boring kasi kung “happy birthday” lang hahaha.<br>
+        P.S. First ko gumawa ng HTML, bored lang sa bahay, wag mo sana i-judge hahaha.<br>
+        P.S. Secret mo 'to ah
+    </p>
+
+    <button onclick="openMessage()">Click to open</button>
+
+    <div id="message" class="hidden letter">
+        <p>Happy birthday, Rose!</p>
+        <p>
+            I hope you never lose that fun and happy side of you.
+            You make people feel lighter just by being yourself and that’s something not everyone has.
+            I hope life treats you well, and whatever you go through, I know you’ll handle it in your own way.
+        </p>
+        <p>
+            Thank you for being a good friend. I wish you all the best in life and will always pray for you.
+            Mag-ingat ka palagi and take care always!.🫶
+
+        </p>
+
+        <div class="video-scroll">
+            <video controls><source src="b.mp4"></video>
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+</div>
+
+<footer>
+    <p>HAHAHAHA yun lang, bye</p>
+    <p>credits for ChatGPT sa JavaScript</p>
+</footer>
+
+<script>
+function goToPictures() {
+    document.getElementById("pictures").scrollIntoView({ behavior: "smooth" });
+}
+
+function openMessage() {
+    document.getElementById("message").classList.remove("hidden");
+}
+
+function openLightbox(img) {
+    document.getElementById("lightbox-img").src = img.src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
